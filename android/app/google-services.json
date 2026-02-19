@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "937430561974",
+    "project_id": "joblink-e3896",
+    "storage_bucket": "joblink-e3896.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:937430561974:android:82276471ed5bc01940a217",
+        "android_client_info": {
+          "package_name": "com.example.joblink"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzMoQBZo9XeMXb-M0UOaOvy5I0Os3pabE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:937430561974:android:034d7c524f006e0540a217",
+        "android_client_info": {
+          "package_name": "com.example.joblink_frontend"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzMoQBZo9XeMXb-M0UOaOvy5I0Os3pabE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
