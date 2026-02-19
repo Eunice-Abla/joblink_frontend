@@ -4,6 +4,7 @@ import '../models/offer_model.dart';
 import '../providers/application_provider.dart';
 import '../providers/user_provider.dart';
 import 'package:intl/intl.dart';
+import 'cv_form_page.dart';
 
 class OfferDetailPage extends StatelessWidget {
   final OfferModel offer;
@@ -16,12 +17,33 @@ class OfferDetailPage extends StatelessWidget {
 
     if (userProvider.user == null) return;
 
-    // Simulation de sélection de fichier
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Préparation de votre CV...")),
-    );
-
-    await Future.delayed(const Duration(seconds: 1));
+    // Vérifier si l'utilisateur a un CV
+    if (userProvider.user!.cvUrl.isEmpty) {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text("CV Manquant"),
+          content: const Text("Veuillez d'abord compléter votre profil ou uploader un CV pour postuler."),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Plus tard"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const CvFormPage()),
+                );
+              },
+              child: const Text("Mon CV"),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
 
     final error = await appProvider.submitApplication(
       userId: userProvider.user!.id,

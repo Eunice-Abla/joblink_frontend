@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/user_provider.dart';
 import '../models/user_model.dart';
+import 'cv_form_page.dart';
 
 class Profil extends StatelessWidget {
   @override
@@ -242,7 +243,12 @@ Padding(
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => const CvFormPage()),
+                              );
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color.fromARGB(255, 235, 153, 250),
                               padding: const EdgeInsets.symmetric(vertical: 14),

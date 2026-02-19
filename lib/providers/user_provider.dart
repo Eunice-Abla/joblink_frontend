@@ -51,14 +51,32 @@ class UserProvider with ChangeNotifier {
       if (response.statusCode == 200) {
         _user = UserModel.fromJson(jsonDecode(response.body));
       } else {
-        _user = null;
+        _fallbackToFirebaseUser();
       }
     } catch (e) {
       print("UserProvider Error: $e.");
-      _user = null;
+      _fallbackToFirebaseUser();
     } finally {
       _isLoading = false;
       notifyListeners();
+    }
+  }
+
+  void _fallbackToFirebaseUser() {
+    final firebaseUser = _auth.currentUser;
+    if (firebaseUser != null) {
+      _user = UserModel(
+        id: firebaseUser.uid,
+        name: firebaseUser.displayName ?? "Utilisateur",
+        email: firebaseUser.email ?? "",
+        cvUrl: "",
+        skills: [],
+        experiences: [],
+        education: [],
+        preferences: [],
+      );
+    } else {
+      _user = null;
     }
   }
 
