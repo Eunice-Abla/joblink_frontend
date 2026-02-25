@@ -2,6 +2,10 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
+  static final ApiService _instance = ApiService._internal();
+  factory ApiService() => _instance;
+  ApiService._internal();
+
   static const String baseUrl = "http://10.0.2.2:8080/api"; // For Android Emulator
   // static const String baseUrl = "http://localhost:8080/api"; // For Web/iOS simulator
 

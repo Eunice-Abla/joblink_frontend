@@ -50,6 +50,24 @@ class UserProvider with ChangeNotifier {
       final response = await _apiService.get("/users/profile");
       if (response.statusCode == 200) {
         _user = UserModel.fromJson(jsonDecode(response.body));
+      } else if (response.statusCode == 404) {
+        // User not found in Spring Boot but authenticated in Firebase
+        // Try to sync/register them now
+        final firebaseUser = _auth.currentUser;
+        if (firebaseUser != null) {
+          final syncResponse = await _apiService.post("/auth/login", {
+            "id": firebaseUser.uid,
+            "email": firebaseUser.email,
+            "name": firebaseUser.displayName ?? "Utilisateur",
+          });
+          if (syncResponse.statusCode == 200) {
+            _user = UserModel.fromJson(jsonDecode(syncResponse.body));
+          } else {
+            _fallbackToFirebaseUser();
+          }
+        } else {
+          _fallbackToFirebaseUser();
+        }
       } else {
         _fallbackToFirebaseUser();
       }
@@ -111,7 +129,7 @@ class UserProvider with ChangeNotifier {
       await _apiService.post("/auth/register", {
         "email": email,
         "name": name,
-        "firebaseUid": userCredential.user?.uid,
+        "id": userCredential.user?.uid,
       });
 
       _isLoading = false;
